@@ -160,7 +160,7 @@ export const ResumeModernDeedy: React.FC<ResumeModernDeedyProps> = ({
             <h3 {...RESUME_SECTION_TITLE} className={styles.sectionTitle}>
               {section.displayName}
             </h3>
-            <p className={styles.bodyText}>{summary}</p>
+            <p className={`${styles.bodyText} whitespace-pre-line`}>{summary}</p>
           </div>
         );
 
@@ -211,7 +211,11 @@ export const ResumeModernDeedy: React.FC<ResumeModernDeedyProps> = ({
                     )}
                   </div>
                   {edu.institution && <div className={styles.smallCaps}>{edu.institution}</div>}
-                  {edu.description && <div className={styles.bodyText}>{edu.description}</div>}
+                  {edu.description && (
+                    <div className={`${styles.bodyText} whitespace-pre-line`}>
+                      {edu.description}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

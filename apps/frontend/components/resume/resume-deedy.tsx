@@ -314,7 +314,9 @@ export const ResumeDeedy: React.FC<ResumeDeedyProps> = ({
                 </div>
               )}
               {entryMeta(formatDateRange(edu.years))}
-              {edu.description && <p className={styles.text}>{edu.description}</p>}
+              {edu.description && (
+                <p className={`${styles.text} whitespace-pre-line`}>{edu.description}</p>
+              )}
             </div>
           ))}
         </div>
@@ -391,7 +393,7 @@ export const ResumeDeedy: React.FC<ResumeDeedyProps> = ({
     summary ? (
       <section key={section.id} {...RESUME_SECTION} className={styles.section}>
         {sectionTitle(section.displayName)}
-        <p className={styles.text}>{summary}</p>
+        <p className={`${styles.text} whitespace-pre-line`}>{summary}</p>
       </section>
     ) : null;
 

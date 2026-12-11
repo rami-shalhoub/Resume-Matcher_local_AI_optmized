@@ -53,7 +53,9 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
         blockquote: false,
         codeBlock: false,
         horizontalRule: false,
-        hardBreak: false,
+        hardBreak: {
+          keepMarks: false,
+        },
         // StarterKit v3 bundles link + underline; we register them explicitly
         // below (Link with custom openOnClick/HTMLAttributes), so disable the
         // bundled ones to avoid "Duplicate extension names" warnings.
@@ -73,8 +75,13 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
     onUpdate: ({ editor }) => {
       isInternalUpdateRef.current = true;
       const html = editor.getHTML();
-      // Convert <p> tags to plain content since we're in bullet mode
-      const cleanHtml = html.replace(/<p>/g, '').replace(/<\/p>/g, '').trim();
+      // Convert <p> tags to plain content since we're in bullet mode.
+      // Preserve explicit hard breaks as <br> so users can add line breaks inside a point.
+      const cleanHtml = html
+        .replace(/<p>/g, '')
+        .replace(/<\/p>/g, '')
+        .replace(/<br\s*\/?>/gi, '<br>')
+        .trim();
       onChange(cleanHtml);
       // Reset flag after a tick to ensure it stays true through the render cycle
       setTimeout(() => {
@@ -89,10 +96,13 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
         ),
         style: `min-height: calc(${minHeight} - 24px)`,
       },
-      handleKeyDown: (view, event) => {
-        // Allow Enter key to work (stopPropagation per coding standards)
+      handleKeyDown: (_view, event) => {
+        // Allow Enter key to insert a line break inside a description point
+        // without bubbling to parent forms/dialogs.
         if (event.key === 'Enter') {
           event.stopPropagation();
+          editor?.commands.setHardBreak();
+          return true;
         }
         return false;
       },
@@ -109,7 +119,12 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
   // Sync external value changes (e.g., from parent reset)
   useEffect(() => {
     if (editor && !isInternalUpdateRef.current) {
-      const currentContent = editor.getHTML().replace(/<p>/g, '').replace(/<\/p>/g, '').trim();
+      const currentContent = editor
+        .getHTML()
+        .replace(/<p>/g, '')
+        .replace(/<\/p>/g, '')
+        .replace(/<br\s*\/?>/gi, '<br>')
+        .trim();
 
       if (value !== currentContent) {
         editor.commands.setContent(value || '');

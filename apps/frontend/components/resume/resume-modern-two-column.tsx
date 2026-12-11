@@ -7,6 +7,7 @@ import type {
 } from '@/components/dashboard/resume-component';
 import { getSortedSections, getSectionMeta } from '@/lib/utils/section-helpers';
 import { formatDateRange } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { groupSkills, isPlainSkillList } from '@/lib/utils/skill-groups';
 import { DynamicResumeSection } from './dynamic-resume-section';
 import { DescriptionList } from './description-list';
@@ -187,7 +188,9 @@ export const ResumeModernTwoColumn: React.FC<ResumeModernTwoColumnProps> = ({
               <h3 {...RESUME_SECTION_TITLE} className={styles.sectionTitleAccent}>
                 {getSectionDisplayName('summary', headingFallbacks.summary)}
               </h3>
-              <p className={`text-justify ${baseStyles['resume-text']}`}>{summary}</p>
+              <p className={`text-justify whitespace-pre-line ${baseStyles['resume-text']}`}>
+                {summary}
+              </p>
             </div>
           )}
 
@@ -344,7 +347,9 @@ export const ResumeModernTwoColumn: React.FC<ResumeModernTwoColumnProps> = ({
                     </h4>
                     <p className={baseStyles['resume-item-subtitle-sm']}>{edu.degree}</p>
                     {edu.description && (
-                      <p className={`${baseStyles['resume-text-xs']} ${baseStyles['resume-meta']}`}>
+                      <p
+                        className={`${baseStyles['resume-text-xs']} ${baseStyles['resume-meta']} whitespace-pre-line`}
+                      >
                         {edu.description}
                       </p>
                     )}
@@ -395,7 +400,16 @@ export const ResumeModernTwoColumn: React.FC<ResumeModernTwoColumnProps> = ({
               >
                 {headingFallbacks.languages}
               </h3>
-              <p className={baseStyles['resume-text-xs']}>{languages.join(' • ')}</p>
+              <ul className={cn(baseStyles['resume-list'], baseStyles['resume-text-xs'])}>
+                {languages.map((lang, index) => (
+                  <li key={index} className="flex ml-4">
+                    <span className="mr-1.5 flex-shrink-0" aria-hidden="true">
+                      •{'\u00A0'}
+                    </span>
+                    <span>{lang}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 

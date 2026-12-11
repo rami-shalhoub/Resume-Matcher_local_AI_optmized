@@ -11,6 +11,7 @@ import type {
 } from '@/components/dashboard/resume-component';
 import { getSortedSections, getSectionMeta } from '@/lib/utils/section-helpers';
 import { formatDateRange } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { groupSkills, isPlainSkillList } from '@/lib/utils/skill-groups';
 import { DescriptionList } from './description-list';
 import { EarlierExperience, splitCondensed } from './earlier-experience';
@@ -284,7 +285,9 @@ export const ResumeVivid: React.FC<ResumeVividProps> = ({
               <h3 {...RESUME_SECTION_TITLE} className={styles.sectionTitleCaps}>
                 {getSectionDisplayName('summary', headingFallbacks.summary)}
               </h3>
-              <p className={`text-justify ${baseStyles['resume-text']}`}>{summary}</p>
+              <p className={`text-justify whitespace-pre-line ${baseStyles['resume-text']}`}>
+                {summary}
+              </p>
             </div>
           )}
 
@@ -363,7 +366,16 @@ export const ResumeVivid: React.FC<ResumeVividProps> = ({
               <h3 {...RESUME_SECTION_TITLE} className={styles.sectionTitleSm}>
                 {headingFallbacks.languages}
               </h3>
-              <p className={baseStyles['resume-text-xs']}>{languages.join(' • ')}</p>
+              <ul className={cn(baseStyles['resume-list'], baseStyles['resume-text-xs'])}>
+                {languages.map((lang, index) => (
+                  <li key={index} className="flex ml-4">
+                    <span className="mr-1.5 flex-shrink-0" aria-hidden="true">
+                      •{'\u00A0'}
+                    </span>
+                    <span>{lang}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
@@ -387,7 +399,9 @@ export const ResumeVivid: React.FC<ResumeVividProps> = ({
                       </p>
                     )}
                     {edu.description && (
-                      <p className={`${baseStyles['resume-text-xs']} ${baseStyles['resume-meta']}`}>
+                      <p
+                        className={`${baseStyles['resume-text-xs']} ${baseStyles['resume-meta']} whitespace-pre-line`}
+                      >
                         {edu.description}
                       </p>
                     )}

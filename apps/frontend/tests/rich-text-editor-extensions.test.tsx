@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, waitFor } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 
 import { RichTextEditor } from '@/components/ui/rich-text-editor';
@@ -20,4 +20,17 @@ it('registers no duplicate tiptap extensions', () => {
   } finally {
     warn.mockRestore();
   }
+});
+
+it('preserves hard line breaks in description points', async () => {
+  const onChange = vi.fn();
+  const { container } = render(<RichTextEditor value="Line 1<br>Line 2" onChange={onChange} />);
+
+  await waitFor(() => {
+    expect(container.querySelector('.ProseMirror')).not.toBeNull();
+  });
+
+  expect(container.querySelector('.ProseMirror br')).not.toBeNull();
+  expect(container.querySelector('.ProseMirror')?.textContent).toContain('Line 1');
+  expect(container.querySelector('.ProseMirror')?.textContent).toContain('Line 2');
 });

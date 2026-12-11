@@ -29,14 +29,24 @@ export const GenericListForm: React.FC<GenericListFormProps> = ({
   const finalLabel = label ?? t('builder.customSections.itemsLabel');
   const finalPlaceholder = placeholder ?? t('builder.customSections.itemsPlaceholder');
 
-  const handleChange = (value: string) => {
-    // Split by newlines, filter empty lines
-    const newItems = value.split('\n').filter((item) => item.trim() !== '');
-    onChange(newItems);
-  };
+  const normalizedItems = React.useMemo(() => (items || []).join('\n'), [items]);
+  const [draftValue, setDraftValue] = React.useState(normalizedItems);
+  const emittedValueRef = React.useRef(normalizedItems);
 
-  const formatItems = (arr?: string[]) => {
-    return arr?.join('\n') || '';
+  React.useEffect(() => {
+    if (normalizedItems !== emittedValueRef.current) {
+      emittedValueRef.current = normalizedItems;
+      setDraftValue(normalizedItems);
+    }
+  }, [normalizedItems]);
+
+  const handleChange = (value: string) => {
+    setDraftValue(value);
+    // Split by newlines, keep partially edited content in the draft textarea,
+    // but only persist non-empty items to the resume data.
+    const newItems = value.split('\n').filter((item) => item.trim() !== '');
+    emittedValueRef.current = newItems.join('\n');
+    onChange(newItems);
   };
 
   // Explicitly allow Enter key to create newlines
@@ -54,7 +64,7 @@ export const GenericListForm: React.FC<GenericListFormProps> = ({
       </p>
       <Textarea
         id={fieldId}
-        value={formatItems(items)}
+        value={draftValue}
         onChange={(e) => handleChange(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={finalPlaceholder}

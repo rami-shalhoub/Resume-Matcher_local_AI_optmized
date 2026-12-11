@@ -146,7 +146,9 @@ export const ResumeLatex: React.FC<ResumeLatexProps> = ({
             <h3 {...RESUME_SECTION_TITLE} className={styles.sectionTitle}>
               {section.displayName}
             </h3>
-            <p className={`text-justify ${baseStyles['resume-text']}`}>{summary}</p>
+            <p className={`text-justify whitespace-pre-line ${baseStyles['resume-text']}`}>
+              {summary}
+            </p>
           </div>
         );
 
@@ -234,7 +236,9 @@ export const ResumeLatex: React.FC<ResumeLatexProps> = ({
                 <div key={edu.id} {...resumeItem()} className={baseStyles['resume-item']}>
                   {renderEntryHeader(edu.institution, edu.years, edu.degree)}
                   {edu.description && (
-                    <p className={baseStyles['resume-text-sm']}>{edu.description}</p>
+                    <p className={`${baseStyles['resume-text-sm']} whitespace-pre-line`}>
+                      {edu.description}
+                    </p>
                   )}
                 </div>
               ))}

@@ -122,7 +122,9 @@ export const ResumeSingleColumn: React.FC<ResumeSingleColumnProps> = ({
             <h3 {...RESUME_SECTION_TITLE} className={sectionTitleClass}>
               {section.displayName}
             </h3>
-            <p className={`text-justify ${baseStyles['resume-text']}`}>{summary}</p>
+            <p className={`text-justify whitespace-pre-line ${baseStyles['resume-text']}`}>
+              {summary}
+            </p>
           </div>
         );
 
@@ -237,7 +239,9 @@ export const ResumeSingleColumn: React.FC<ResumeSingleColumnProps> = ({
                     <span>{edu.degree}</span>
                   </div>
                   {edu.description && (
-                    <p className={baseStyles['resume-text-sm']}>{edu.description}</p>
+                    <p className={`${baseStyles['resume-text-sm']} whitespace-pre-line`}>
+                      {edu.description}
+                    </p>
                   )}
                 </div>
               ))}

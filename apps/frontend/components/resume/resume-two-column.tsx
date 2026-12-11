@@ -3,6 +3,7 @@ import { Mail, Phone, MapPin, Globe, Linkedin, Github } from 'lucide-react';
 import type { ResumeData, ResumeSectionHeadings } from '@/components/dashboard/resume-component';
 import { getSortedSections, getSectionMeta } from '@/lib/utils/section-helpers';
 import { formatDateRange } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { groupSkills, isPlainSkillList } from '@/lib/utils/skill-groups';
 import { DynamicResumeSection } from './dynamic-resume-section';
 import { DescriptionList } from './description-list';
@@ -220,7 +221,9 @@ export const ResumeTwoColumn: React.FC<ResumeTwoColumnProps> = ({
               <h3 {...RESUME_SECTION_TITLE} className={baseStyles['resume-section-title']}>
                 {getSectionDisplayName('summary', headingFallbacks.summary)}
               </h3>
-              <p className={`text-justify ${baseStyles['resume-text-sm']}`}>{summary}</p>
+              <p className={`text-justify whitespace-pre-line ${baseStyles['resume-text-sm']}`}>
+                {summary}
+              </p>
             </div>
           )}
 
@@ -376,7 +379,9 @@ export const ResumeTwoColumn: React.FC<ResumeTwoColumnProps> = ({
                     </h4>
                     <p className={baseStyles['resume-item-subtitle-sm']}>{edu.degree}</p>
                     {edu.description && (
-                      <p className={`${baseStyles['resume-text-xs']} ${baseStyles['resume-meta']}`}>
+                      <p
+                        className={`${baseStyles['resume-text-xs']} ${baseStyles['resume-meta']} whitespace-pre-line`}
+                      >
                         {edu.description}
                       </p>
                     )}
@@ -421,7 +426,16 @@ export const ResumeTwoColumn: React.FC<ResumeTwoColumnProps> = ({
               <h3 {...RESUME_SECTION_TITLE} className={baseStyles['resume-section-title-sm']}>
                 {headingFallbacks.languages}
               </h3>
-              <p className={baseStyles['resume-text-xs']}>{languages.join(' • ')}</p>
+              <ul className={cn(baseStyles['resume-list'], baseStyles['resume-text-xs'])}>
+                {languages.map((lang, index) => (
+                  <li key={index} className="flex ml-4">
+                    <span className="mr-1.5 flex-shrink-0" aria-hidden="true">
+                      •{'\u00A0'}
+                    </span>
+                    <span>{lang}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 

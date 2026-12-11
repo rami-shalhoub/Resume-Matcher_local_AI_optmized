@@ -89,7 +89,9 @@ export const ResumeVividSingle: React.FC<ResumeVividSingleProps> = ({
             <h3 {...RESUME_SECTION_TITLE} className={titleClass}>
               {section.displayName || headings.summary}
             </h3>
-            <p className={`text-justify ${baseStyles['resume-text']}`}>{summary}</p>
+            <p className={`text-justify whitespace-pre-line ${baseStyles['resume-text']}`}>
+              {summary}
+            </p>
           </div>
         );
 
@@ -139,7 +141,9 @@ export const ResumeVividSingle: React.FC<ResumeVividSingleProps> = ({
                     </div>
                   )}
                   {edu.description && (
-                    <p className={baseStyles['resume-text-xs']}>{edu.description}</p>
+                    <p className={`${baseStyles['resume-text-xs']} whitespace-pre-line`}>
+                      {edu.description}
+                    </p>
                   )}
                 </div>
               ))}

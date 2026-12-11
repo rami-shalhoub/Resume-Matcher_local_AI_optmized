@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '@/lib/utils';
 import type {
   ResumeData,
   SectionMeta,
@@ -94,7 +95,7 @@ function renderContent(
 const TextSectionContent: React.FC<{ text: string }> = ({ text }) => {
   if (!text.trim()) return null;
 
-  return <p className={`text-justify ${baseStyles['resume-text']}`}>{text}</p>;
+  return <p className={`text-justify whitespace-pre-line ${baseStyles['resume-text']}`}>{text}</p>;
 };
 
 /**
@@ -144,7 +145,18 @@ const ItemListSectionContent: React.FC<{
 const StringListSectionContent: React.FC<{ strings: string[] }> = ({ strings }) => {
   if (strings.length === 0) return null;
 
-  return <div className={baseStyles['resume-text-sm']}>{strings.join(', ')}</div>;
+  return (
+    <ul className={cn(baseStyles['resume-list'], baseStyles['resume-text-sm'])}>
+      {strings.map((item, index) => (
+        <li key={index} className="flex ml-4">
+          <span className="mr-1.5 flex-shrink-0" aria-hidden="true">
+            •{'\u00A0'}
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
 };
 
 export default DynamicResumeSection;
